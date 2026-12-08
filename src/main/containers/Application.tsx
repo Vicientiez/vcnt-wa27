@@ -1,4 +1,4 @@
-import {styled} from "@mui/material";
+import {styled, Typography} from "@mui/material";
 import {Fragment, Suspense, useEffect} from "react";
 // import LoadingAPI from "../fragment/LoadingAPI.tsx";
 import MuiBox from "@mui/material/Box";
@@ -8,7 +8,7 @@ import API from "../../config/connection/main/API.ts";
 // import {useSelector} from "react-redux";
 // import {useLoader} from "../providers/main";
 // import type {ActionType} from "../../config/redux/action.ts";
-
+import version from '../../config/version'
 const Container = styled(MuiBox)(() =>
 ({
     position: 'absolute',
@@ -41,6 +41,7 @@ const Application = () =>
     const renderRoutes = () => <Fragment/>
 
     return <Fragment>
+        <Typography>Version: <b>{ version }</b></Typography>
         <Fragment/>
         <Container>
             {/*<Suspense fallback={ <LoadingPage/> }>*/}
