@@ -1,12 +1,12 @@
 {
   "versions": [
     {
-      "path": "26.12.11.2",
-      "log": "✤ Test tính năng lưu version"
-    },
-    {
       "path": "26.12.11.3",
       "log": "✤ Test tính năng thêm version "
+    },
+    {
+      "path": "26.12.11.4",
+      "log": "✤ Cấu trúc deploy mới: Gõ lệnh \"npm run deploy\"\n✤ Cập nhật code lên Github\n✤ Deploy code lên Firebase\n✤ Xoá file \"finish.js\" thừa"
     }
   ]
 }
