@@ -6,6 +6,12 @@
         "Chỉnh sửa cấu trúc file \"data.json\"",
         "Log giờ đây lưu mảng thay vì chuỗi"
       ]
+    },
+    {
+      "path": "26.12.11.8",
+      "log": [
+        "Cập nhật giao diện deploy mới"
+      ]
     }
   ]
 }
