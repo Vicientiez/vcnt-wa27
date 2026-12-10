@@ -1,6 +1,8 @@
 {
-  "version": "26.12.11.1",
-  "log": [
-    "Sửa lỗi commit message trên github"
+  "versions": [
+    {
+      "path": "26.12.11.2",
+      "log": "✤ Test tính năng lưu version"
+    }
   ]
 }

@@ -7,7 +7,6 @@ import { createInterface } from 'node:readline/promises'
 // @ts-expect-error: Không sao cả tin tao =)))
 import { stdin, stdout } from 'node:process'
 
-import currentVersion from './index.ts'
 import colors from "colors"
 
 const rl = createInterface({ input: stdin, output: stdout })
@@ -29,6 +28,7 @@ try
     const packagePath = new URL('../../../package.json', import.meta.url)
     const dataPath = new URL('./data.json', import.meta.url)
     const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'))
+    const currentVersion = packageJson.version
 
     const date = new Date()
 
@@ -38,7 +38,11 @@ try
     packageJson.version = version ? `${ baseVersion }.${ version }`: baseVersion
 
     writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + '\n')
-    writeFileSync(dataPath, JSON.stringify({ version: packageJson.version, log: messages }, null, 2) + '\n')
+
+    const data = JSON.parse(readFileSync(dataPath, 'utf-8'))
+    data.versions.push({ path: packageJson.version, log: description })
+
+    writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n')
 
     execSync(`git add .`)
     execSync(  `git commit -m ${JSON.stringify(`[Version]: ${ packageJson.version }`)} -m ${ JSON.stringify(description) }`, { stdio: 'inherit' })
