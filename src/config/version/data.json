@@ -7,6 +7,10 @@
     {
       "path": "26.12.11.4",
       "log": "✤ Cấu trúc deploy mới: Gõ lệnh \"npm run deploy\"\n✤ Cập nhật code lên Github\n✤ Deploy code lên Firebase\n✤ Xoá file \"finish.js\" thừa"
+    },
+    {
+      "path": "26.12.11.5",
+      "log": "✤ Sửa lỗi description trong commit\n✤ Dòng thứ 2 này là để test =)))"
     }
   ]
 }

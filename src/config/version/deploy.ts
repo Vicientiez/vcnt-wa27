@@ -1,7 +1,7 @@
 // @ts-expect-error: Không sao cả tin tao =)))
 import {readFileSync, writeFileSync} from 'node:fs'
 // @ts-expect-error: Không sao cả tin tao =)))
-import {execSync} from "node:child_process"
+import { execSync, execFileSync } from "node:child_process"
 // @ts-expect-error: Không sao cả tin tao =)))
 import { createInterface } from 'node:readline/promises'
 // @ts-expect-error: Không sao cả tin tao =)))
@@ -45,7 +45,7 @@ try
     writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n')
 
     execSync(`git add .`)
-    execSync(  `git commit -m ${JSON.stringify(`[Version]: ${ packageJson.version }`)} -m ${ JSON.stringify(description) }`, { stdio: 'inherit' })
+    execFileSync('git', ['commit', '-m', `[Version]: ${ packageJson.version }`, '-m', description], { stdio: 'inherit' })
     execSync('tsc -b', { stdio: 'inherit' })
     execSync('vite build', { stdio: 'inherit' })
     execSync('firebase deploy', { stdio: 'inherit' })
