@@ -40,7 +40,7 @@ try
     writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + '\n')
 
     const data = JSON.parse(readFileSync(dataPath, 'utf-8'))
-    data.versions.push({ path: packageJson.version, log: description })
+    data.versions.push({ path: packageJson.version, log: messages })
 
     writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n')
 
