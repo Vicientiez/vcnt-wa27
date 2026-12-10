@@ -3,6 +3,10 @@
     {
       "path": "26.12.11.2",
       "log": "✤ Test tính năng lưu version"
+    },
+    {
+      "path": "26.12.11.3",
+      "log": "✤ Test tính năng thêm version "
     }
   ]
 }
