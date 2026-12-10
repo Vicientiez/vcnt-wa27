@@ -1,6 +1,6 @@
 {
-  "version": "26.12.11",
+  "version": "26.12.11.1",
   "log": [
-    "Test tính năng thêm tin nhắn deploy"
+    "Sửa lỗi commit message trên github"
   ]
 }

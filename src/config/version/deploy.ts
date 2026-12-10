@@ -11,39 +11,51 @@ import currentVersion from './index.ts'
 import colors from "colors"
 
 const rl = createInterface({ input: stdin, output: stdout })
-console.log('Nội dung bản cập nhật (Enter để kết thúc): ')
 const messages = []
-let loop = true
 
-while(loop)
+console.log('=== Nhập nội dung bản cập nhật (Ctrl + C để huỷ bỏ) ===')
+
+try
 {
-    const message = await rl.question('>>> ')
-    if (message.length === 0) loop = false
-    else messages.push(message)
+    while (true)
+    {
+        const message = await rl.question('✤ ')
+        if (message.length === 0) break
+        messages.push(message)
+    }
+
+    const description = messages.map(message => `✤ ${ message }`).join('\n')
+
+    const packagePath = new URL('../../../package.json', import.meta.url)
+    const dataPath = new URL('./data.json', import.meta.url)
+    const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'))
+
+    const date = new Date()
+
+    const baseVersion = [String(date.getFullYear()).slice(-2), date.getMonth() + 1, date.getDate()].join('.')
+    const version = currentVersion.startsWith(`${ baseVersion }.`) ? Number(currentVersion.split('.').at(-1)) + 1: currentVersion === baseVersion ? 1 : 0
+
+    packageJson.version = version ? `${ baseVersion }.${ version }`: baseVersion
+
+    writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + '\n')
+    writeFileSync(dataPath, JSON.stringify({ version: packageJson.version, log: messages }, null, 2) + '\n')
+
+    execSync(`git add .`)
+    execSync(  `git commit -m ${JSON.stringify(`[Version]: ${ packageJson.version }`)} -m ${ JSON.stringify(description) }`, { stdio: 'inherit' })
+    execSync('tsc -b', { stdio: 'inherit' })
+    execSync('vite build', { stdio: 'inherit' })
+    execSync('firebase deploy', { stdio: 'inherit' })
+    execSync('git push', { stdio: 'inherit' })
+
+    console.log(`\n${ colors.bold.bgYellow.black(' UPDATED ') } ${ colors.bold.cyan('[Version]')}: ${ colors.bold.green(packageJson.version) }`)
 }
-rl.close()
+catch
+{
+    console.log('\nĐã huỷ deploy!')
 
-const description = messages.map(message => `✤ ${ message }`).join('\n')
+}
+finally
+{
+    rl.close()
+}
 
-const packagePath = new URL('../../../package.json', import.meta.url)
-const dataPath = new URL('./data.json', import.meta.url)
-const packageJson = JSON.parse(readFileSync(packagePath, 'utf-8'))
-
-const date = new Date()
-
-const baseVersion = [String(date.getFullYear()).slice(-2), date.getMonth() + 1, date.getDate()].join('.')
-const version = currentVersion.startsWith(`${ baseVersion }.`) ? Number(currentVersion.split('.').at(-1)) + 1: currentVersion === baseVersion ? 1 : 0
-
-packageJson.version = version ? `${ baseVersion }.${ version }`: baseVersion
-
-writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + '\n')
-writeFileSync(dataPath, JSON.stringify({ version: packageJson.version, log: messages }, null, 2) + '\n')
-
-execSync(`git add .`)
-execSync(`git commit -m ${ JSON.stringify(`[Version]: ${ packageJson.version }\n\n${ description }`)}`, { stdio: 'inherit' })
-execSync('tsc -b', { stdio: 'inherit' })
-execSync('vite build', { stdio: 'inherit' })
-execSync('firebase deploy', { stdio: 'inherit' })
-execSync('git push', { stdio: 'inherit' })
-
-console.log(`\n${ colors.bold.bgYellow.black(' UPDATED ') } ${ colors.bold.cyan('[Version]')}: ${ colors.bold.green(packageJson.version) }`)
