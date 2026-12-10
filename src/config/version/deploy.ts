@@ -10,16 +10,16 @@ import { stdin, stdout } from 'node:process'
 import colors from "colors"
 
 const log =
-{
-    title: (message: string) => console.log(colors.bold.cyan(message)),
-    info: (message: string) => console.log(colors.gray(`  ${ message }`)),
-    step: (message: string) => console.log(`${ colors.bold.blue('  ◆') } ${ colors.bold(message) }`),
-    success: (message: string) => console.log(`${ colors.bold.green('  ✔') } ${ colors.green(message) }`),
-    warning: (message: string) => console.log(`${ colors.bold.yellow('  !') } ${ colors.yellow(message) }`),
-    error: (message: string) => console.log(`${ colors.bold.red('  ✖') } ${ colors.red(message) }`),
-    divider: () => console.log(colors.gray('  ' + '─'.repeat(48))),
-    badge: (message: string) => console.log(colors.bold.bgCyan.black(` ${ message } `))
-}
+    {
+        title: (message: string) => console.log(colors.bold.cyan(message)),
+        info: (message: string) => console.log(colors.gray(`  ${ message }`)),
+        step: (message: string) => console.log(`${ colors.bold.blue('  ◆') } ${ colors.bold(message) }`),
+        success: (message: string) => console.log(`${ colors.bold.green('  ✔') } ${ colors.green(message) }`),
+        warning: (message: string) => console.log(`${ colors.bold.yellow('  !') } ${ colors.yellow(message) }`),
+        error: (message: string) => console.log(`${ colors.bold.red('  ✖') } ${ colors.red(message) }`),
+        divider: () => console.log(colors.gray('  ' + '─'.repeat(48))),
+        badge: (message: string) => console.log(colors.bold.bgCyan.black(` ${ message } `))
+    }
 
 const rl = createInterface({ input: stdin, output: stdout })
 const messages = []
@@ -93,14 +93,16 @@ try
 
     execSync('firebase deploy', { stdio: 'inherit' })
 
+    console.log()
+
     log.divider()
 
     console.log()
     log.badge(' DEPLOYMENT SUCCESS ')
     console.log()
-
     log.success(`Version: ${ colors.bgGreen.black.bold(` ${ packageJson.version } `)}`)
     log.success(`Admin: ${ colors.bgGreen.black.bold(' ONLINE ')}`)}
+
 catch (error)
 {
     console.log()

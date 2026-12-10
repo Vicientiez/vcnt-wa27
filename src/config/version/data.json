@@ -12,6 +12,12 @@
       "log": [
         "Cập nhật giao diện deploy mới"
       ]
+    },
+    {
+      "path": "26.12.11.9",
+      "log": [
+        "Chỉnh sửa deploy lần cuối"
+      ]
     }
   ]
 }
