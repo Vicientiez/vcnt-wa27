@@ -1,9 +1,8 @@
-import {Box, ClickAwayListener, Stack, styled, type Theme, Toolbar, Typography, useTheme} from '@mui/material'
+import {Box, ClickAwayListener, Stack, styled, type Theme, Toolbar, useTheme} from '@mui/material'
 import MuiDrawer from "@mui/material/Drawer";
 import useMediaQuery from "@mui/material/useMediaQuery";
 // import Search from "../header/Search.tsx";
 // import NavigatorsControl from "./NavigatorsControl.tsx";
-
 import {useContainer} from "../providers/main";
 import {shadow as dark} from "../../theme/colors/dark.ts";
 import {shadow as light} from "../../theme/colors/light.ts";

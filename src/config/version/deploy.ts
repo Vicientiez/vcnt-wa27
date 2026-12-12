@@ -61,6 +61,15 @@ try
     const data = JSON.parse(readFileSync(dataPath, 'utf-8'))
 
     log.divider()
+
+    log.step('Build project')
+
+    execSync('tsc -b', { stdio: 'inherit' })
+    execSync('vite build', { stdio: 'inherit' })
+
+    log.success('Build complete!')
+
+    log.divider()
     log.step('Updating project files')
 
     writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + '\n')
@@ -81,14 +90,6 @@ try
     log.success('Changes pushed to GitHub')
     log.divider()
 
-    log.step('Build project')
-
-    execSync('tsc -b', { stdio: 'inherit' })
-    execSync('vite build', { stdio: 'inherit' })
-
-    log.success('Build complete!')
-
-    log.divider()
     log.step('Firebase Deployment')
 
     execSync('firebase deploy', { stdio: 'inherit' })
