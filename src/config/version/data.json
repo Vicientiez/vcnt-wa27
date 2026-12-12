@@ -1,22 +1,12 @@
 {
   "versions": [
     {
-      "path": "26.12.11.7",
+      "path": "26.12.12",
       "log": [
-        "Chỉnh sửa cấu trúc file \"data.json\"",
-        "Log giờ đây lưu mảng thay vì chuỗi"
-      ]
-    },
-    {
-      "path": "26.12.11.8",
-      "log": [
-        "Cập nhật giao diện deploy mới"
-      ]
-    },
-    {
-      "path": "26.12.11.9",
-      "log": [
-        "Chỉnh sửa deploy lần cuối"
+        "Cập nhật giao diện Neumorphism cho Button",
+        "Cập nhật giao diện Neumorphism cho Appbar",
+        "Cập nhật giao diện Neumorphism cho Drawer ",
+        "Thêm Container giao diện cho trang Base"
       ]
     }
   ]

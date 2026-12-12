@@ -1,14 +1,13 @@
-import {styled, Typography} from "@mui/material";
-import {Fragment, Suspense, useEffect} from "react";
+import {styled} from "@mui/material";
+import {Fragment, lazy, Suspense, useEffect} from "react";
 // import LoadingAPI from "../fragment/LoadingAPI.tsx";
 import MuiBox from "@mui/material/Box";
 import API from "../../config/connection/main/API.ts";
 // import BackEndCrash from "../fragment/BackEndCrash.jsx";
-// import LoadingPage from "../fragment/LoadingPage.tsx";
+import LoadingPage from "../pages/LoadingPage.tsx";
 // import {useSelector} from "react-redux";
 // import {useLoader} from "../providers/main";
 // import type {ActionType} from "../../config/redux/action.ts";
-import version from '../../config/version'
 const Container = styled(MuiBox)(() =>
 ({
     position: 'absolute',
@@ -20,7 +19,7 @@ const Container = styled(MuiBox)(() =>
 }))
 
 // const ErrorPage = lazy(() => import('../fragment/ErrorPage.tsx'))
-// const UnsignRoutes = lazy(() => import('./UnsignRoutes.tsx'))
+const BaseRoutes = lazy(() => import('../routes/BaseRoutes.tsx'))
 
 interface UserType
 {
@@ -30,23 +29,21 @@ const Application = () =>
 {
     useEffect(() =>
     {
-        API.GET<UserType>('users').then((users) => console.log(users));
+        API.GET<UserType>('users').then((users) => console.log(users))
     }, [])
     // const error = useSelector((state: ActionType) => state.value)
 
     // const { isBackEndReady
-        // , isFrontEndReady
+    //     , isFrontEndReady
     // } = useLoader()
     // const renderRoutes = () => isBackEndReady && !error ? <UnsignRoutes/> : <ErrorPage/>
-    const renderRoutes = () => <Fragment/>
+    const renderRoutes = () => <BaseRoutes/>
 
     return <Fragment>
-        <Typography>Version: <b>{ version }</b></Typography>
+        {/*<Typography>Version: <b>{ version }</b></Typography>*/}
         <Fragment/>
         <Container>
-            {/*<Suspense fallback={ <LoadingPage/> }>*/}
-            <Suspense fallback={ <Fragment/> }>
-
+            <Suspense fallback={ <LoadingPage/> }>
                 {
                     // isFrontEndReady ?
                         renderRoutes()
