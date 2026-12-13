@@ -1,14 +1,15 @@
 import CoreRoutes from "../../routes/CoreRoutes.tsx";
 import DataProvider from "./DataProvider.tsx";
 import ContainerProvider from "./ContainerProvider.tsx";
+import DirectionProvider from "./DirectionProvider.tsx";
 
 const CoreProviders = () =>
 {
     return <DataProvider>
         <ContainerProvider>
-            {/*<DirectionProvider>*/}
+            <DirectionProvider>
                 <CoreRoutes/>
-            {/*</DirectionProvider>*/}
+            </DirectionProvider>
         </ContainerProvider>
     </DataProvider>
 }

@@ -4,13 +4,12 @@ import type {PaletteCustom} from "../main/type.ts";
 
 const color =
 {
-    primary   : '#cdb3f5', // Lavender
-    secondary : '#e0b3d7', // Lilac
-
-    success   : '#A5D6B5', // Hydrangea
-    warning   : '#FFBF8A', // Sunflower
-    error     : '#FCA9B9', // Rose
-    info      : '#A7C9ED', // Forget-me-not
+    primary     : '#8C0DCE',
+    secondary     : '#72005F',
+    success     : '#069D4A',
+    warning     : '#DE8500',
+    error     : '#E0115F',
+    info     : '#206EC7',
 }
 
 const palette: PaletteCustom =

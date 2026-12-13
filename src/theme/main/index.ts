@@ -4,13 +4,22 @@ import light from '../colors/light.ts'
 import type {PaletteType} from "./type.ts";
 import MuiButton from "../components/MuiButton.ts";
 import MuiAppBar from "../components/MuiAppBar.ts";
-
+import MuiListItem from "../components/MuiListItem.ts";
+import MuiListItemButton from "../components/MuiListItemButton.ts";
+import type {Theme} from "@mui/material";
+import { shadow as darkShadow } from "../colors/dark.ts";
+import { shadow as lightShadow } from "../colors/light.ts";
 // const h = 28
 // const w = 44
 
 const palette: PaletteType =  { light, dark }
 
 // export const isDark = mode => mode === 'dark'
+
+export const shadow = (theme: Theme, radius: number, inset: boolean = false) =>
+theme.palette.mode === 'dark'
+    ? `${ radius }px ${ radius }px 10px ${ darkShadow.shadow }${ inset ? '00' : '' }, -${ radius }px -${ radius }px 10px ${ darkShadow.highlight }${ inset ? '00' : '' }, ${ radius }px ${ radius }px 10px ${ darkShadow.shadow }${ inset ? '' : '00' } inset, -${ radius }px -${ radius }px 10px ${ darkShadow.highlight }${ inset ? '' : '00' } inset`
+    : `${ radius }px ${ radius }px 10px ${ lightShadow.shadow }${ inset ? '00' : '' }, -${ radius }px -${ radius }px 10px ${ lightShadow.highlight }${ inset ? '00' : '' }, ${ radius }px ${ radius }px 10px ${ lightShadow.shadow }${ inset ? '' : '00' } inset, -${ radius }px -${ radius }px 10px ${ lightShadow.highlight }${ inset ? '' : '00' } inset`
 
 const base = (mode: PaletteMode = 'dark') => createTheme({
     palette :
@@ -52,13 +61,14 @@ const base = (mode: PaletteMode = 'dark') => createTheme({
         },
     }
 })
-
 const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
 ({
     components:
     {
         MuiButton,
-        MuiAppBar
+        MuiAppBar,
+        MuiListItem,
+        MuiListItemButton
         // MuiSwitch:
         // {
         //     styleOverrides:

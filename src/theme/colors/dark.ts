@@ -3,12 +3,12 @@ import type {PaletteCustom} from "../main/type.ts";
 
 const color =
 {
-    primary     : '#8C0DCE',
-    secondary     : '#72005F',
-    success     : '#069D4A',
-    warning     : '#DE8500',
-    error     : '#E0115F',
-    info     : '#206EC7',
+    primary     : '#9239f1',
+    secondary     : '#bd34d2',
+    success     : '#1BB761',
+    warning     : '#EF9713',
+    error     : '#EC216D',
+    info     : '#39A6E1',
 }
 
 const palette: PaletteCustom =

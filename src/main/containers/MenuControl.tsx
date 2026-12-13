@@ -4,8 +4,10 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 // import Search from "../header/Search.tsx";
 // import NavigatorsControl from "./NavigatorsControl.tsx";
 import {useContainer} from "../providers/main";
-import {shadow as dark} from "../../theme/colors/dark.ts";
-import {shadow as light} from "../../theme/colors/light.ts";
+import NavigatorsControl from "./NavigatorsControl.tsx";
+import {shadow} from "../../theme/main";
+import Navigator from "./Navigator.tsx";
+import Direction from "../../config/directions/Direction.tsx";
 
 const width = 300
 const minWidth = 55
@@ -13,13 +15,13 @@ const minWidth = 55
 const openedMixin = (theme: Theme) =>
 ({
     transition: theme.transitions.create(['width'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.enteringScreen }),
-    width,
+    width: `calc(${ width }px + ${ theme.spacing(4) })`,
     overflow: 'hidden',
 })
 const closedMixin = (theme: Theme) =>
 ({
     transition: theme.transitions.create(['width'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.leavingScreen }),
-    width: minWidth,
+    width: `calc(${ minWidth }px + ${ theme.spacing(4) })`,
     overflow: 'hidden',
 })
 
@@ -72,9 +74,7 @@ const Container = styled(Stack)(({ theme }) =>
     flexGrow: 1,
     '& *': { userSelect: 'none' },
     position: 'relative',
-    boxShadow:   theme.palette.mode === 'dark'
-        ? `5px 5px 10px ${ dark.shadow }, -5px -5px 10px ${ dark.highlight }`
-        : `5px 5px 10px ${ light.shadow }, -5px -5px 10px ${ light.highlight }`,
+    boxShadow:   shadow(theme, 5),
     borderRadius: theme.spacing(2),
     padding: theme.spacing(2),
 
@@ -117,12 +117,12 @@ const MenuControl = () =>
                 <Toolbar/>
                 <Container direction={{ xs: 'column-reverse', sm: 'column' }}>
                     <Scroller>
-                        <Stack sx={{ minHeight: '100%' }}>
+                        <Stack sx={{ minHeight: `calc(100% - ${ theme.spacing(2) })`, padding: theme.spacing(1, 2) }}>
                             <Box sx={{ flexGrow: 1 }}>
                                 {/*{ xs && <Search/> }*/}
-                                {/*<NavigatorsControl/>*/}
-
+                                <NavigatorsControl/>
                             </Box>
+                            <Navigator>{ Direction.Setting }</Navigator>
                             {/*<ProfileControl/>*/}
                         </Stack>
                     </Scroller>

@@ -1,4 +1,6 @@
 import {createContext, type Dispatch, type ReactNode, type SetStateAction} from "react";
+import type Direction from "../../../config/directions/Direction";
+import type DirectionArray from "../../../config/directions/DirectionArray.ts";
 
 // import Direction from "../../../config/directions/Direction.tsx";
 // import DirectionArray from "../../../config/directions/DirectionArray.ts";
@@ -81,11 +83,11 @@ interface DirectionType
     replaceable: boolean
     isNotFound: boolean
     setIsNotFound: Dispatch<SetStateAction<boolean>>
-    // find: (pathname?: string) => DirectionArray
-    // getRoot: (pathname?: string) => Direction | undefined
-    // getLast: (config?: GetLastInterface) => Direction | string | undefined
-    // includes: (direction: Direction) => boolean
-    // all: (requireAccess: boolean) =>  Direction[]
+    find: (pathname?: string) => DirectionArray
+    getRoot: (pathname?: string) => Direction | undefined
+    getLast: (config?: GetLastInterface) => Direction | string | undefined
+    includes: (direction: Direction) => boolean
+    all: (requireAccess: boolean) =>  Direction[]
 }
 
 

@@ -62,14 +62,12 @@ try
 
     log.divider()
 
-    log.step('Build project')
-
+    log.step('Checking project files')
     execSync('tsc -b', { stdio: 'inherit' })
-    execSync('vite build', { stdio: 'inherit' })
-
-    log.success('Build complete!')
+    log.success('Checking complete!')
 
     log.divider()
+
     log.step('Updating project files')
 
     writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + '\n')
@@ -78,6 +76,14 @@ try
     data.versions.push({ path: packageJson.version, log: messages })
     writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n')
     log.success('data.json updated')
+
+    log.divider()
+
+    log.step('Build project')
+
+    execSync('vite build', { stdio: 'inherit' })
+
+    log.success('Build complete!')
 
     log.divider()
     log.step('Git Operations')

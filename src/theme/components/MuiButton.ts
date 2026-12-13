@@ -1,6 +1,5 @@
-import { type Components, type Theme } from "@mui/material";
-import { shadow as dark } from '../colors/dark'
-import { shadow as light } from '../colors/light'
+import {type Components, type Theme} from "@mui/material";
+import {shadow} from "../main";
 
 const MuiButton: Components<Theme>['MuiButton'] =
 {
@@ -13,21 +12,16 @@ const MuiButton: Components<Theme>['MuiButton'] =
         root: ({ theme }) =>
         ({
             borderRadius: theme.spacing(999),
-            boxShadow:   theme.palette.mode === 'dark'
-                ? `5px 5px 10px ${ dark.shadow }, -5px -5px 10px ${ dark.highlight }, 5px 5px 10px ${ dark.shadow }00 inset, -5px -5px 10px ${ dark.highlight }00 inset`
-                : `5px 5px 10px ${ light.shadow }, -5px -5px 10px ${ light.highlight }, 5px 5px 10px ${ light.shadow }00 inset, -5px -5px 10px ${ light.highlight }00 inset`,
+            boxShadow:   shadow(theme, 5),
             fontWeight: theme.typography.fontWeightBold,
+
             '&:hover':
             {
-                boxShadow: theme.palette.mode === 'dark'
-                    ? `3px 3px 6px ${ dark.shadow }, -3px -3px 6px ${ dark.highlight }, 3px 3px 6px ${ dark.shadow }00 inset, -3px -3px 6px ${ dark.highlight }00 inset`
-                    : `3px 3px 6px ${ light.shadow }, -3px -3px 6px ${ light.highlight }, 3px 3px 6px ${ light.shadow }00 inset, -3px -3px 6px ${ light.highlight }00 inset`,
+                boxShadow:   shadow(theme, 3),
             },
             '&:active':
             {
-                boxShadow: theme.palette.mode === 'dark'
-                    ? `3px 3px 6px ${ dark.shadow }00, -3px -3px 6px ${ dark.highlight }00, 3px 3px 6px ${ dark.shadow } inset, -3px -3px 6px ${ dark.highlight } inset`
-                    : `3px 3px 6px ${ light.shadow }00, -3px -3px 6px ${ light.highlight }00, 3px 3px 6px ${ light.shadow } inset, -3px -3px 6px ${ light.highlight } inset`,
+                boxShadow:   shadow(theme, 1),
             },
         }),
         // text: ({ ownerState, theme }) =>

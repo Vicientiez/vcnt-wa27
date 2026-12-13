@@ -11,6 +11,13 @@
         "Cập nhật giao diện Neumorphism cho Drawer",
         "Thêm container mặc định cho view Base"
       ]
+    },
+    {
+      "path": "26.12.13",
+      "log": [
+        "Cập nhật giao diện Neumorphism cho List",
+        "Thêm Navigator"
+      ]
     }
   ]
 }
