@@ -1,28 +1,104 @@
-import {Box, Stack, styled, Toolbar} from "@mui/material";
+import {Stack, styled, type Theme, Toolbar, useTheme} from "@mui/material";
 import type {ProviderProps} from "../providers/main/context.ts";
 import MenuControl from "./MenuControl.tsx";
+import {useContainer} from "../providers/main";
 
-const Main = styled('main')(() =>
+interface BodyProps
+{
+    open: boolean
+}
+
+const openedMixin = (theme: Theme) =>
 ({
-    width: '100%'
+    transition: theme.transitions.create(['transform'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.enteringScreen }),
+
+    [theme.breakpoints.up('md')]:
+    {
+        transform: 'translateX(0)',
+    },
+    [theme.breakpoints.between('sm', 'md')]:
+    {
+        transform: 'translateX(0)',
+        width: `calc(100% + 300px + ${ theme.spacing(6) })`,
+        padding: theme.spacing(0, 2),
+    },
+    [theme.breakpoints.down('sm')]:
+    {
+        transform: 'translateX(-50%)',
+        width: `calc(200% - ${ theme.spacing(4) })`,
+        padding: theme.spacing(0, 4, 0, 0),
+
+    },
+})
+const closedMixin = (theme: Theme) =>
+({
+    transition: theme.transitions.create(['transform'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.leavingScreen }),
+
+    [theme.breakpoints.up('md')]:
+    {
+        transform: 'translateX(0)',
+    },
+    [theme.breakpoints.between('sm', 'md')]:
+    {
+        transform: `translateX(calc(-300px - ${ theme.spacing(8) }))`,
+        width: `calc(100% + 300px + ${ theme.spacing(6) })`,
+        padding: theme.spacing(0, 2),
+    },
+    [theme.breakpoints.down('sm')]:
+    {
+        transform: `translateX(0)`,
+        width: `calc(200% - ${ theme.spacing(6) })`,
+        padding: theme.spacing(0, 4, 0, 0),
+
+    },
+})
+const Main = styled('main')(({ theme }) =>
+({
+    margin: theme.spacing(0, 0, 0, 2),
+
+    [theme.breakpoints.down( 'md')]:
+    {
+        width: `calc(100% - ${ theme.spacing(2) })`,
+    },
+    [theme.breakpoints.down( 'sm')]:
+    {
+        margin: theme.spacing(0, 1, 0, 0),
+    },
+}))
+
+const Container = styled(Stack)(() =>
+({
+    height: '100%',
+    overflow: 'hidden',
+}))
+const Slider = styled(Stack, { shouldForwardProp: prop => prop !== 'open' })<BodyProps>(({ theme, open }) =>
+({
+    overflow: 'hidden',
+    height: `calc(100% - ${ theme.spacing(2) })`,
+    margin: theme.spacing(2, 0, 0, 0),
+
+    ...(open ? openedMixin(theme) : closedMixin(theme)),
 }))
 
 const Body = ({ children }: ProviderProps) =>
 {
-    return <Stack sx={{ height: '100%' }} >
-        <Toolbar/>
-        <Stack sx={{ overflow: 'hidden', height: '100%' }} direction='row'>
+    const { menuControlOpen } = useContainer()
+    const theme = useTheme()
+
+    return <Container>
+        <Slider open={ menuControlOpen }  direction={{ xs: 'row-reverse', sm: 'row' }}>
             <MenuControl/>
             <Main>
-                <Stack sx={{ height: '100%', overflow: 'hidden' }}>
+                <Stack sx={{ height: '100%', overflow: 'hidden', padding: theme.spacing(2), }} >
+                    <Toolbar/>
                     {/*<Controller/>*/}
-                    <Box sx={{ flexGrow: 1, height: '100%', overflow: 'auto' }}>
+                    <Stack sx={{ flexGrow: 1, height: '100%', overflow: 'auto' }}>
                         { children }
-                    </Box>
+                    </Stack>
                 </Stack>
             </Main>
-        </Stack>
-    </Stack>
+        </Slider>
+    </Container>
 }
 
 export default Body

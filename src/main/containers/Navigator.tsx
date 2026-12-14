@@ -12,20 +12,26 @@ interface ContainerProps
 
 const Container = styled(MuiListItem, { shouldForwardProp: prop => prop !== 'open' })<ContainerProps>(({ theme, open }) =>
 ({
+    overflow: 'hidden',
     ...(open ? openedMixin(theme) : closedMixin(theme)),
 }))
 
 const openedMixin = (theme: Theme) =>
 ({
     transition: theme.transitions.create(['width'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.enteringScreen }),
-    overflow: 'hidden',
-    width: 300,
+    [theme.breakpoints.up('md')]:
+    {
+        width: 300,
+    },
 })
 const closedMixin = (theme: Theme) =>
 ({
     transition: theme.transitions.create(['width'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.leavingScreen }),
-    overflow: 'hidden',
-    width: 55,
+
+    [theme.breakpoints.up('md')]:
+    {
+        width: 55,
+    },
 })
 
 interface NavigatorProps

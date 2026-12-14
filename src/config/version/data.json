@@ -18,6 +18,12 @@
         "Cập nhật giao diện Neumorphism cho List",
         "Thêm Navigator"
       ]
+    },
+    {
+      "path": "26.12.15",
+      "log": [
+        "Cập nhật responsive cho Navigator"
+      ]
     }
   ]
 }

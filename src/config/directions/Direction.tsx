@@ -1,5 +1,5 @@
 import Path from './Path'
-import {Fragment, type ReactNode, Suspense} from 'react'
+import {Fragment, lazy, type ReactNode, Suspense} from 'react'
 import {convertToNestedPaths, flattenNodes} from "../text/convert.ts";
 import DirectionArray from "./DirectionArray.ts";
 import LoadingPage from "../../main/pages/LoadingPage.tsx";
@@ -31,6 +31,7 @@ import LoadingPage from "../../main/pages/LoadingPage.tsx";
 // const AccountStudentComponent = lazy(() => import('../../routes/user/structure'))
 // const AccountStudentReader = lazy(() => import('../../routes/user/structure/Reader'))
 
+const UnderConstructionPage = lazy(() => import('../../main/pages/UnderConstructionPage'))
 
 // const ClassComponent = lazy(() => import('../../routes/class/structure'))
 // const ClassSubjectComponent = lazy(() => import('../../routes/class/subject/structure'))
@@ -100,7 +101,7 @@ class Direction
     public static get DashBoard()
     {
         const path = Path.DashBoard
-        const element = <Fragment/>
+        const element = <UnderConstructionPage/>
         return new Direction({ path, element })
     }
 

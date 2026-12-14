@@ -1,14 +1,13 @@
 import {createTheme, type PaletteMode} from '@mui/material/styles';
-import dark from '../colors/dark.ts'
-import light from '../colors/light.ts'
+import dark, {shadow as darkShadow} from '../colors/dark.ts'
+import light, {shadow as lightShadow} from '../colors/light.ts'
 import type {PaletteType} from "./type.ts";
 import MuiButton from "../components/MuiButton.ts";
 import MuiAppBar from "../components/MuiAppBar.ts";
 import MuiListItem from "../components/MuiListItem.ts";
 import MuiListItemButton from "../components/MuiListItemButton.ts";
 import type {Theme} from "@mui/material";
-import { shadow as darkShadow } from "../colors/dark.ts";
-import { shadow as lightShadow } from "../colors/light.ts";
+import MuiIconButton from "../components/MuiIconButton.ts";
 // const h = 28
 // const w = 44
 
@@ -68,7 +67,9 @@ const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
         MuiButton,
         MuiAppBar,
         MuiListItem,
-        MuiListItemButton
+        MuiListItemButton,
+        MuiIconButton,
+        // MuiToolbar
         // MuiSwitch:
         // {
         //     styleOverrides:

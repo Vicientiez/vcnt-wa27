@@ -14,15 +14,36 @@ const minWidth = 55
 
 const openedMixin = (theme: Theme) =>
 ({
-    transition: theme.transitions.create(['width'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.enteringScreen }),
-    width: `calc(${ width }px + ${ theme.spacing(4) })`,
-    overflow: 'hidden',
+    transition: theme.transitions.create(['width', 'margin'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.enteringScreen }),
+
+    [theme.breakpoints.down('sm')]:
+    {
+        width: `calc(50% - ${ theme.spacing(4) })`,
+    },
+    [theme.breakpoints.between('sm', 'md')]:
+    {
+        width: `calc(${ width }px + ${ theme.spacing(4) })`,
+    },
+    [theme.breakpoints.up('md')]:
+    {
+        width: `calc(${ width }px + ${ theme.spacing(4) })`,
+    },
 })
 const closedMixin = (theme: Theme) =>
 ({
-    transition: theme.transitions.create(['width'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.leavingScreen }),
-    width: `calc(${ minWidth }px + ${ theme.spacing(4) })`,
-    overflow: 'hidden',
+    transition: theme.transitions.create(['width', 'margin'], { easing: theme.transitions.easing.sharp, duration: theme.transitions.duration.leavingScreen }),
+    [theme.breakpoints.down('sm')]:
+    {
+        width: `calc(50% - ${ theme.spacing(4) })`,
+    },
+    [theme.breakpoints.between('sm', 'md')]:
+    {
+        width: `calc(${ width }px + ${ theme.spacing(4) })`,
+    },
+    [theme.breakpoints.up('md')]:
+    {
+        width: `calc(${ minWidth }px + ${ theme.spacing(4) })`,
+    },
 })
 
 const PermanentDrawer = styled(MuiDrawer, { shouldForwardProp: prop => prop !== 'open' })(({ theme, open }) =>
@@ -30,43 +51,20 @@ const PermanentDrawer = styled(MuiDrawer, { shouldForwardProp: prop => prop !== 
     flexShrink: 0,
     whiteSpace  : 'nowrap',
     boxSizing   : 'border-box',
-    // background: 'red',
+    width: `calc(${ width }px + ${ theme.spacing(4) })`,
 
     ...(open ? openedMixin(theme) : closedMixin(theme)),
     '& .MuiDrawer-paper':
     {
+        width: `calc(${ width }px + ${ theme.spacing(4) })`,
         ...(open ? openedMixin(theme) : closedMixin(theme)),
-        backgroundColor: theme.palette.background.default,
+        backgroundColor: 'transparent',
         backgroundImage: 'none',
         boxShadow: 'none',
         padding: theme.spacing(2),
         height: `calc(100% - ${ theme.spacing(4) })`,
         border: 'none',
-        overflow: 'auto'
-
     }
-    // ...(open && { ...openedMixin(theme), '& .MuiDrawer-paper' : openedMixin(theme) }),
-    // ...(!open && {...closedMixin(theme), '& .MuiDrawer-paper': closedMixin(theme) }),
-}))
-const TemporaryDrawer = styled(MuiDrawer)(({ theme }) =>
-({
-    flexShrink: 0,
-    whiteSpace  : 'nowrap',
-    boxSizing   : 'border-box',
-
-    '& .MuiDrawer-paper':
-    {
-        // background: theme.palette.background.paper,
-
-        [theme.breakpoints.up('sm')]:
-        {
-            width,
-        },
-    },
-    '& .MuiBackdrop-root':
-    {
-        pointerEvents: 'none'
-    },
 }))
 
 const Container = styled(Stack)(({ theme }) =>
@@ -76,22 +74,18 @@ const Container = styled(Stack)(({ theme }) =>
     position: 'relative',
     boxShadow:   shadow(theme, 5),
     borderRadius: theme.spacing(2),
+    background: theme.palette.background.default,
     padding: theme.spacing(2),
-
 }))
-const Scroller = styled(Stack)(({ theme }) =>
+const Scroller = styled(Stack)(() =>
 ({
     overflowX: 'hidden',
-
-    [theme.breakpoints.up('sm')]:
-    {
-        top: 0,
-        left: 0,
-        bottom: 0,
-        right: 0,
-        position: 'absolute',
-        overflowY: 'auto',
-    }
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+    position: 'absolute',
+    overflowY: 'auto',
 }))
 
 
@@ -101,21 +95,19 @@ const MenuControl = () =>
 
     const theme = useTheme()
     const xs = useMediaQuery(theme.breakpoints.down('sm'))
-    const md = useMediaQuery(theme.breakpoints.between('md', 'lg'))
-    const lg = useMediaQuery(theme.breakpoints.up('lg'))
 
-    const Drawer = md || lg ?  PermanentDrawer : TemporaryDrawer
+    const lg = useMediaQuery(theme.breakpoints.up('lg'))
 
     const onClickAway = (event: MouseEvent | TouchEvent) =>
     {
         if ((event.target as HTMLElement).id !== 'menu-button-header') setMenuControlOpen(false)
     }
 
-    return <Drawer open={ menuControlOpen } variant={ md || lg ? 'permanent' : 'temporary' } anchor={ xs ? 'top' : 'left' } onMouseEnter={  () => setMenuControlOpen(old => lg ? true : old)  } onMouseLeave={ () => setMenuControlOpen(old => lg ? false : old) }>
+    return <PermanentDrawer open={ menuControlOpen } variant={ 'permanent' } anchor={ xs ? 'right' : 'left' } onMouseEnter={  () => setMenuControlOpen(old => lg ? true : old)  } onMouseLeave={ () => setMenuControlOpen(old => lg ? false : old) }>
         <ClickAwayListener onClickAway={ onClickAway } mouseEvent="onClick">
-            <Stack sx={{ height: '100%', padding: { xs: theme.spacing(0, 0, 1, 0), sm: 0 } }} spacing={ 2 }>
-                <Toolbar/>
-                <Container direction={{ xs: 'column-reverse', sm: 'column' }}>
+            <Stack sx={{ height: '100%', padding: 0 }} >
+                <Toolbar />
+                <Container direction='column'>
                     <Scroller>
                         <Stack sx={{ minHeight: `calc(100% - ${ theme.spacing(2) })`, padding: theme.spacing(1, 2) }}>
                             <Box sx={{ flexGrow: 1 }}>
@@ -129,7 +121,7 @@ const MenuControl = () =>
                 </Container>
             </Stack>
         </ClickAwayListener>
-    </Drawer>
+    </PermanentDrawer>
 
 }
 
