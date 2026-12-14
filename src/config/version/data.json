@@ -24,6 +24,13 @@
       "log": [
         "Cập nhật responsive cho Navigator"
       ]
+    },
+    {
+      "path": "26.12.15.1",
+      "log": [
+        "Cập nhật bổ sung title mặc định",
+        "Bổ sung font Montserat"
+      ]
     }
   ]
 }
