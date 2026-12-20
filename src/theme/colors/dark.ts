@@ -58,8 +58,13 @@ const palette: PaletteCustom =
     },
     background:
     {
-        paper: '#554F57',
-        default: '#1F1F1F'
+        default: '#1F1F1F',
+        paper: '#2D2B2F'
+    },
+    text:
+    {
+        primary: '#E0E0E0',
+        secondary: '#B9AEC0'
     }
 }
 

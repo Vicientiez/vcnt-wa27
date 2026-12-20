@@ -104,18 +104,10 @@ class Direction
         const element = <UnderConstructionPage/>
         return new Direction({ path, element })
     }
-
-    public static get Notification()
+    public static get System()
     {
-        const path = Path.Notification
-        const element = <Fragment/>
-        return new Direction({ path, element })
-    }
-
-    public static get Message()
-    {
-        const path = Path.Message
-        const element = <Fragment/>
+        const path = Path.System
+        const element = <UnderConstructionPage/>
         return new Direction({ path, element })
     }
 
@@ -123,7 +115,40 @@ class Direction
     {
         const path = Path.Storage
         const element = <Fragment/>
-        return new Direction({ path, element })
+        const children = [Direction.StoragePost, Direction.StorageArt, Direction.StorageMusic, Direction.StorageApplication]
+        return new Direction({ path, element, children })
+    }
+    public static get StoragePost()
+    {
+        const path = Path.StoragePost
+        const element = <Fragment/>
+        const insertable = <Fragment/>
+        const editable = <Fragment/>
+        return new Direction({ path, element, insertable, editable })
+    }
+    public static get StorageArt()
+    {
+        const path = Path.StorageArt
+        const element = <Fragment/>
+        const insertable = <Fragment/>
+        const editable = <Fragment/>
+        return new Direction({ path, element, insertable, editable })
+    }
+    public static get StorageMusic()
+    {
+        const path = Path.StorageMusic
+        const element = <Fragment/>
+        const insertable = <Fragment/>
+        const editable = <Fragment/>
+        return new Direction({ path, element, insertable, editable })
+    }
+    public static get StorageApplication()
+    {
+        const path = Path.StorageApplication
+        const element = <Fragment/>
+        const insertable = <Fragment/>
+        const editable = <Fragment/>
+        return new Direction({ path, element, insertable, editable })
     }
 
     public static get Setting()
@@ -150,9 +175,9 @@ class Direction
     // }
 
 
-    public static VISIBLE: Direction[] = [Direction.DashBoard, Direction.Notification, Direction.Message, Direction.Storage]
-    public static FULL_ACCESS: Direction[] = [Direction.DashBoard, Direction.Notification, Direction.Message, Direction.Storage]
-    public static HIDDEN: Direction[] = [Direction.Setting]
+    public static VISIBLE: Direction[] = [Direction.DashBoard, Direction.Storage, Direction.System, Direction.Setting]
+    public static FULL_ACCESS: Direction[] = [Direction.DashBoard, Direction.Storage, Direction.System, Direction.Setting]
+    public static HIDDEN: Direction[] = []
 
     private static ALL = (requireAccess = false) => [...(requireAccess ? Direction.VISIBLE : Direction.FULL_ACCESS), ...Direction.HIDDEN]
 

@@ -8,6 +8,8 @@ import MuiListItem from "../components/MuiListItem.ts";
 import MuiListItemButton from "../components/MuiListItemButton.ts";
 import type {Theme} from "@mui/material";
 import MuiIconButton from "../components/MuiIconButton.ts";
+import MuiTypography from "../components/MuiTypography.ts";
+import MuiAvatar from "../components/MuiAvatar.ts";
 // const h = 28
 // const w = 44
 
@@ -24,41 +26,12 @@ const base = (mode: PaletteMode = 'dark') => createTheme({
     palette :
     {
         ...(palette[mode] || { }),
-        text        :
-        {
-            primary   : palette[mode].primary.main,
-            secondary : palette[mode].secondary.main,
-        },
+        // text        :
+        // {
+        //     primary   : palette[mode].primary.main,
+        //     secondary : palette[mode].secondary.main,
+        // },
     },
-    typography:
-    {
-        fontFamily: 'Montserrat',
-
-        h1:
-        {
-            fontWeight: 800
-        },
-        h2:
-        {
-            fontWeight: 800
-        },
-        h3:
-        {
-            fontWeight: 800
-        },
-        h4:
-        {
-            fontWeight: 700
-        },
-        h5:
-        {
-            fontWeight: 700
-        },
-        h6:
-        {
-            fontWeight: 700
-        },
-    }
 })
 const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
 ({
@@ -69,6 +42,8 @@ const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
         MuiListItem,
         MuiListItemButton,
         MuiIconButton,
+        MuiTypography,
+        MuiAvatar
         // MuiToolbar
         // MuiSwitch:
         // {

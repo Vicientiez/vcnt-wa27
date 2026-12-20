@@ -31,6 +31,15 @@
         "Cập nhật bổ sung title mặc định",
         "Bổ sung font Montserat"
       ]
+    },
+    {
+      "path": "26.12.21",
+      "log": [
+        "Thêm hình tài khoản đăng nhập",
+        "Sửa lại hover, active  cho giao diện sáng",
+        "Thêm Header",
+        "Thêm trang 404"
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@ import {useData, useDirection} from "../providers/main";
 import LoadingPage from "../pages/LoadingPage.tsx";
 import BaseContainer from "../containers/BaseContainer.tsx";
 import {flattenNodes} from "../../config/text/convert.ts";
-import {Fragment} from "react";
+import NotFoundPage from "../pages/NotFoundPage.tsx";
 
 
 const CoreRoutes = () =>
@@ -15,13 +15,13 @@ const CoreRoutes = () =>
 
 
     const renderInsertableRoutes = () => list.filter(value => Boolean(value.insertable)).map((value, index) =>
-        <Route key={ index } path={ `${ value.path.url }/new` } element={ value.insertable }/>)
+    <Route key={ index } path={ `${ value.path.url }/new` } element={ value.insertable }/>)
     const renderEditorRoutes = () => list.filter(value => Boolean(value.editable)).map((value, index) =>
-        <Route key={ index } path={ `${ value.path.url }/:id` } element={ value.editable }/>)
+    <Route key={ index } path={ `${ value.path.url }/:id` } element={ value.editable }/>)
     const renderMainRoutes = (directions = all(true)) => directions.map((value, index) =>
-        <Route key={ index } path={ value.path.url } element={ value.element }>
-            { value.children && renderMainRoutes(value.children) }
-        </Route>)
+    <Route key={ index } path={ value.path.url } element={ value.element }>
+        { value.children && renderMainRoutes(value.children) }
+    </Route>)
 
     return !isRoutesReady ? <LoadingPage/> :
     <Routes>
@@ -29,7 +29,7 @@ const CoreRoutes = () =>
             { renderMainRoutes() }
             { renderInsertableRoutes() }
             { renderEditorRoutes() }
-            <Route path='/*' element={ <Fragment/> }/>
+            <Route path='/*' element={ <NotFoundPage/> }/>
         </Route>
     </Routes>
 }

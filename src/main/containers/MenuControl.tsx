@@ -1,13 +1,10 @@
 import {Box, ClickAwayListener, Stack, styled, type Theme, Toolbar, useTheme} from '@mui/material'
 import MuiDrawer from "@mui/material/Drawer";
 import useMediaQuery from "@mui/material/useMediaQuery";
-// import Search from "../header/Search.tsx";
-// import NavigatorsControl from "./NavigatorsControl.tsx";
 import {useContainer} from "../providers/main";
 import NavigatorsControl from "./NavigatorsControl.tsx";
 import {shadow} from "../../theme/main";
-import Navigator from "./Navigator.tsx";
-import Direction from "../../config/directions/Direction.tsx";
+import ProfileControl from "./ProfileControl.tsx";
 
 const width = 300
 const minWidth = 55
@@ -109,13 +106,12 @@ const MenuControl = () =>
                 <Toolbar />
                 <Container direction='column'>
                     <Scroller>
-                        <Stack sx={{ minHeight: `calc(100% - ${ theme.spacing(2) })`, padding: theme.spacing(1, 2) }}>
+                        <Stack sx={{ minHeight: `100%`, padding: theme.spacing(0, 2) }}>
                             <Box sx={{ flexGrow: 1 }}>
                                 {/*{ xs && <Search/> }*/}
                                 <NavigatorsControl/>
                             </Box>
-                            <Navigator>{ Direction.Setting }</Navigator>
-                            {/*<ProfileControl/>*/}
+                            <ProfileControl open={ menuControlOpen }/>
                         </Stack>
                     </Scroller>
                 </Container>
