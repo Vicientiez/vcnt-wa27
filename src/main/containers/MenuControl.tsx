@@ -53,9 +53,9 @@ const PermanentDrawer = styled(MuiDrawer, { shouldForwardProp: prop => prop !== 
     ...(open ? openedMixin(theme) : closedMixin(theme)),
     '& .MuiDrawer-paper':
     {
-        width: `calc(${ width }px + ${ theme.spacing(4) })`,
+        // width: `calc(${ width }px + ${ theme.spacing(4) })`,
         ...(open ? openedMixin(theme) : closedMixin(theme)),
-        backgroundColor: 'transparent',
+        background: 'transparent',
         backgroundImage: 'none',
         boxShadow: 'none',
         padding: theme.spacing(2),

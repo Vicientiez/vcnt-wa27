@@ -1,40 +1,51 @@
 import {type Components, type Theme} from "@mui/material";
 import {shadow} from "../main";
+import {lighten} from "@mui/material/styles";
 
 const MuiButton: Components<Theme>['MuiButton'] =
 {
-    defaultProps:
-    {
-        disableRipple: true
-    },
+    // defaultProps:
+    // {
+    //     disableRipple: true
+    // },
     styleOverrides:
     {
-        root: ({ theme }) =>
+        root: ({ theme, ownerState }) =>
         ({
             borderRadius: theme.spacing(999),
-            boxShadow:   shadow(theme, 5),
             fontWeight: theme.typography.fontWeightBold,
+            padding: theme.spacing(1, 2),
 
             '&:hover':
             {
-                boxShadow:   shadow(theme, 3),
+                background: 'transparent',
+                ...(theme.palette.mode === 'dark' ?
+                {
+                    textShadow: `0 0 3px ${ theme.palette[(ownerState.color ? ownerState.color : 'primary') as 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'].main }`,
+                    color: lighten(theme.palette[(ownerState.color ? ownerState.color : 'primary') as 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'].main, 0.3)
+                }: {})
             },
             '&:active':
             {
-                boxShadow:   shadow(theme, 1),
+                background: 'transparent',
+                ...(theme.palette.mode === 'dark' ?
+                {
+                    textShadow: `0 0 5px ${ theme.palette[(ownerState.color ? ownerState.color : 'primary') as 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'].main }`,
+                    color: lighten(theme.palette[(ownerState.color ? ownerState.color : 'primary') as 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'].main, 0.5)
+                }: {})
             },
         }),
-        // text: ({ ownerState, theme }) =>
-        //     ({
-        //         color: theme.palette.grey[50],
-        //         backgroundColor: 'transparent',
-        //         border: `1px solid transparent`,
-        //
-        //         '&:hover':
-        //             {
-        //                 backgroundColor: alpha(theme.palette[ownerState.color]?.main, 0.3),
-        //             },
-        //     }),
+        text: ({ theme }) =>
+        ({
+            '&:hover':
+            {
+                boxShadow: shadow(theme, 1, true),
+            },
+            '&:active':
+            {
+                boxShadow:   shadow(theme, 3, true),
+            },
+        }),
         // contained: ({ ownerState, theme }) =>
         //     ({
         //         color: theme.palette.grey[50],

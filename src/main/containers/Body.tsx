@@ -54,14 +54,19 @@ const closedMixin = (theme: Theme) =>
 })
 const Main = styled('main')(({ theme }) =>
 ({
-    margin: theme.spacing(0, 0, 0, 2),
-
+    [theme.breakpoints.up( 'md')]:
+    {
+        margin: theme.spacing(0, 0, 0, 2),
+        width: `calc(100% - 55px - ${ theme.spacing(6) })`,
+    },
     [theme.breakpoints.down( 'md')]:
     {
-        width: `calc(100% - ${ theme.spacing(2) })`,
+        width: `100vw`,
+        margin: theme.spacing(0, 0, 0, 2),
     },
     [theme.breakpoints.down( 'sm')]:
     {
+        width: `100vw`,
         margin: theme.spacing(0, 1, 0, 0),
     },
 }))
@@ -89,10 +94,10 @@ const Body = ({ children }: ProviderProps) =>
         <Slider open={ menuControlOpen }  direction={{ xs: 'row-reverse', sm: 'row' }}>
             <MenuControl/>
             <Main>
-                <Stack sx={{ height: '100%', overflow: 'hidden', padding: theme.spacing(2), }} >
+                <Stack sx={{ height: '100%', width: '100%', overflow: 'hidden' }} >
                     <Toolbar/>
                     {/*<Controller/>*/}
-                    <Stack sx={{ flexGrow: 1, height: '100%', overflow: 'auto' }}>
+                    <Stack sx={{ flexGrow: 1, height: '100%', width: `calc(100% - ${ theme.spacing(4) })`, overflow: 'auto', padding: theme.spacing(2) }}>
                         { children }
                     </Stack>
                 </Stack>

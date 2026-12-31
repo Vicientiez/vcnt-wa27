@@ -33,6 +33,9 @@ import LoadingPage from "../../main/pages/LoadingPage.tsx";
 
 const UnderConstructionPage = lazy(() => import('../../main/pages/UnderConstructionPage'))
 
+const StoragePage = lazy(() => import('../../pages/storage/main'))
+const SettingPage = lazy(() => import('../../pages/setting'))
+
 // const ClassComponent = lazy(() => import('../../routes/class/structure'))
 // const ClassSubjectComponent = lazy(() => import('../../routes/class/subject/structure'))
 // const ClassSessionComponent = lazy(() => import('../../routes/class/session/structure'))
@@ -114,7 +117,7 @@ class Direction
     public static get Storage()
     {
         const path = Path.Storage
-        const element = <Fragment/>
+        const element = <StoragePage/>
         const children = [Direction.StoragePost, Direction.StorageArt, Direction.StorageMusic, Direction.StorageApplication]
         return new Direction({ path, element, children })
     }
@@ -154,7 +157,7 @@ class Direction
     public static get Setting()
     {
         const path = Path.Setting
-        const element = <Fragment/>
+        const element = <SettingPage/>
         return new Direction({ path, element })
     }
 

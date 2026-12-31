@@ -10,12 +10,10 @@ import type {Theme} from "@mui/material";
 import MuiIconButton from "../components/MuiIconButton.ts";
 import MuiTypography from "../components/MuiTypography.ts";
 import MuiAvatar from "../components/MuiAvatar.ts";
-// const h = 28
-// const w = 44
+import MuiPaper from "../components/MuiPaper.ts";
+import MuiLinearProgress from "../components/MuiLinearProgress.ts";
 
 const palette: PaletteType =  { light, dark }
-
-// export const isDark = mode => mode === 'dark'
 
 export const shadow = (theme: Theme, radius: number, inset: boolean = false) =>
 theme.palette.mode === 'dark'
@@ -26,12 +24,7 @@ const base = (mode: PaletteMode = 'dark') => createTheme({
     palette :
     {
         ...(palette[mode] || { }),
-        // text        :
-        // {
-        //     primary   : palette[mode].primary.main,
-        //     secondary : palette[mode].secondary.main,
-        // },
-    },
+    }
 })
 const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
 ({
@@ -43,7 +36,9 @@ const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
         MuiListItemButton,
         MuiIconButton,
         MuiTypography,
-        MuiAvatar
+        MuiAvatar,
+        MuiPaper,
+        MuiLinearProgress
         // MuiToolbar
         // MuiSwitch:
         // {
