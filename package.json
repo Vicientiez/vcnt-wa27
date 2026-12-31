@@ -1,7 +1,7 @@
 {
   "name": "vcnt-wa27",
   "private": true,
-  "version": "26.12.31.1",
+  "version": "26.12.31.2",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -118,6 +118,15 @@ class Path
         return new Path({ name, url, icon, color })
     }
 
+    public static get Upload()
+    {
+        const name = 'Đăng tải'
+        const url = '/upload'
+        const icon = { default: SettingIcon, add: LocalHospital }
+        const color = '#7D8291'
+        return new Path({ name, url, icon, color })
+    }
+
     public isEqual = (to: string) => this.url === to
 }
 

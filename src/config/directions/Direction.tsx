@@ -36,6 +36,7 @@ const UnderConstructionPage = lazy(() => import('../../main/pages/UnderConstruct
 const StoragePage = lazy(() => import('../../pages/storage/main'))
 const SettingPage = lazy(() => import('../../pages/setting'))
 const SystemPage = lazy(() => import('../../pages/system'))
+const UploadEditor = lazy(() => import('../../pages/upload'))
 
 // const ClassComponent = lazy(() => import('../../routes/class/structure'))
 // const ClassSubjectComponent = lazy(() => import('../../routes/class/subject/structure'))
@@ -162,6 +163,13 @@ class Direction
         return new Direction({ path, element })
     }
 
+    public static get Upload()
+    {
+        const path = Path.Upload
+        const editable = <UploadEditor/>
+        return new Direction({ path, editable })
+    }
+
     // public static get Account()
     // {
     //     const path = Path.Account
@@ -181,7 +189,7 @@ class Direction
 
     public static VISIBLE: Direction[] = [Direction.DashBoard, Direction.Storage, Direction.System, Direction.Setting]
     public static FULL_ACCESS: Direction[] = [Direction.DashBoard, Direction.Storage, Direction.System, Direction.Setting]
-    public static HIDDEN: Direction[] = []
+    public static HIDDEN: Direction[] = [Direction.Upload]
 
     private static ALL = (requireAccess = false) => [...(requireAccess ? Direction.VISIBLE : Direction.FULL_ACCESS), ...Direction.HIDDEN]
 

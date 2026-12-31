@@ -5,7 +5,7 @@ import {useTheme} from "@mui/material";
 const System = () =>
 {
     const theme = useTheme()
-    const link = `${ __SERVER__ }/application/test1`
+    const link = `${ __ADMIN__ }/upload/box-1`
 
 
     return <Fragment>
