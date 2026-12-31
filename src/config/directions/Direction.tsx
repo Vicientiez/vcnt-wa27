@@ -35,6 +35,7 @@ const UnderConstructionPage = lazy(() => import('../../main/pages/UnderConstruct
 
 const StoragePage = lazy(() => import('../../pages/storage/main'))
 const SettingPage = lazy(() => import('../../pages/setting'))
+const SystemPage = lazy(() => import('../../pages/system'))
 
 // const ClassComponent = lazy(() => import('../../routes/class/structure'))
 // const ClassSubjectComponent = lazy(() => import('../../routes/class/subject/structure'))
@@ -110,7 +111,7 @@ class Direction
     public static get System()
     {
         const path = Path.System
-        const element = <UnderConstructionPage/>
+        const element = <SystemPage/>
         return new Direction({ path, element })
     }
 

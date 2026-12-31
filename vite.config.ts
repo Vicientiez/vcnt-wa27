@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => ({
       },
   define:
       {
-        __SERVER__: JSON.stringify(mode === 'development' ? 'http://localhost:11126' : 'https://vicientiez.onrender.com')
+        __SERVER__: JSON.stringify(mode === 'development' ? 'http://localhost:11126' : 'https://vicientiez.onrender.com'),
+        __ADMIN__: JSON.stringify(mode === 'development' ? 'http://localhost:5114' : 'https://admin-vicientiez.web.app')
+
+
       }
 }))

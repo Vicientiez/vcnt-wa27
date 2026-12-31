@@ -49,6 +49,12 @@
         "Thêm neumorphism cho Paper",
         "Thêm một số item cho Cài đặt"
       ]
+    },
+    {
+      "path": "26.12.31.1",
+      "log": [
+        "Thêm mã QR Code"
+      ]
     }
   ]
 }
