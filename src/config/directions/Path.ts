@@ -1,6 +1,13 @@
 import {
     DeveloperBoard as DashBoardIcon,
     Dns as StorageIcon,
+    Feed as StoragePostIcon,
+    Image as StorageArtIcon,
+    InsertChart as StorageMusicIcon,
+    DashboardRounded as StorageApplicationIcon,
+    PeopleAlt as StorageUserIcon,
+    TheaterComedy as StorageRoleIcon,
+
     LocalHospital,
     LocalHospitalTwoTone,
     QuestionMark,
@@ -26,9 +33,9 @@ class Path
     public readonly url: string
     public readonly name: string
     private readonly icon: { default: SvgIconComponent, add: SvgIconComponent }
-    private readonly pColor: string
+    protected readonly pColor: string
 
-    public color()
+    public get color()
     {
         return this.pColor || '#7D8291'
     }
@@ -71,32 +78,48 @@ class Path
     {
         const name = 'Bài đăng'
         const url = `${ Path.Storage.url }/post`
-        const icon = { default: StorageIcon, add: LocalHospital }
-        const color = '#7D8291'
+        const icon = { default: StoragePostIcon, add: LocalHospital }
+        const color = '#70E5FF'
         return new Path({ name, url, icon, color })
     }
     public static get StorageArt()
     {
         const name = 'Tác phẩm'
         const url = `${ Path.Storage.url }/art`
-        const icon = { default: StorageIcon, add: LocalHospital }
-        const color = '#7D8291'
+        const icon = { default: StorageArtIcon, add: LocalHospital }
+        const color = '#70FFF1'
         return new Path({ name, url, icon, color })
     }
     public static get StorageMusic()
     {
         const name = 'Âm nhạc'
         const url = `${ Path.Storage.url }/music`
-        const icon = { default: StorageIcon, add: LocalHospital }
-        const color = '#7D8291'
+        const icon = { default: StorageMusicIcon, add: LocalHospital }
+        const color = '#70FF9C'
         return new Path({ name, url, icon, color })
     }
     public static get StorageApplication()
     {
         const name = 'Ứng dụng'
         const url = `${ Path.Storage.url }/application`
-        const icon = { default: StorageIcon, add: LocalHospital }
-        const color = '#7D8291'
+        const icon = { default: StorageApplicationIcon, add: LocalHospital }
+        const color = '#CEFF70'
+        return new Path({ name, url, icon, color })
+    }
+    public static get StorageUser()
+    {
+        const name = 'Tài khoản'
+        const url = `${ Path.Storage.url }/user`
+        const icon = { default: StorageUserIcon, add: LocalHospital }
+        const color = '#CEFF70'
+        return new Path({ name, url, icon, color })
+    }
+    public static get StorageRole()
+    {
+        const name = 'Vai trò'
+        const url = `${ Path.Storage.url }/role`
+        const icon = { default: StorageRoleIcon, add: LocalHospital }
+        const color = '#CEFF70'
         return new Path({ name, url, icon, color })
     }
 
@@ -113,15 +136,6 @@ class Path
     {
         const name = 'Cài đặt'
         const url = '/setting'
-        const icon = { default: SettingIcon, add: LocalHospital }
-        const color = '#7D8291'
-        return new Path({ name, url, icon, color })
-    }
-
-    public static get Upload()
-    {
-        const name = 'Đăng tải'
-        const url = '/upload'
         const icon = { default: SettingIcon, add: LocalHospital }
         const color = '#7D8291'
         return new Path({ name, url, icon, color })

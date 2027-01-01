@@ -1,5 +1,5 @@
 import Path from './Path'
-import {Fragment, lazy, type ReactNode, Suspense} from 'react'
+import {lazy, type ReactNode, Suspense} from 'react'
 import {convertToNestedPaths, flattenNodes} from "../text/convert.ts";
 import DirectionArray from "./DirectionArray.ts";
 import LoadingPage from "../../main/pages/LoadingPage.tsx";
@@ -35,8 +35,7 @@ const UnderConstructionPage = lazy(() => import('../../main/pages/UnderConstruct
 
 const StoragePage = lazy(() => import('../../pages/storage/main'))
 const SettingPage = lazy(() => import('../../pages/setting'))
-const SystemPage = lazy(() => import('../../pages/system'))
-const UploadEditor = lazy(() => import('../../pages/upload'))
+
 
 // const ClassComponent = lazy(() => import('../../routes/class/structure'))
 // const ClassSubjectComponent = lazy(() => import('../../routes/class/subject/structure'))
@@ -112,7 +111,7 @@ class Direction
     public static get System()
     {
         const path = Path.System
-        const element = <SystemPage/>
+        const element = <UnderConstructionPage/>
         return new Direction({ path, element })
     }
 
@@ -120,39 +119,55 @@ class Direction
     {
         const path = Path.Storage
         const element = <StoragePage/>
-        const children = [Direction.StoragePost, Direction.StorageArt, Direction.StorageMusic, Direction.StorageApplication]
+        const children = [Direction.StoragePost, Direction.StorageArt, Direction.StorageMusic, Direction.StorageApplication, Direction.StorageUser, Direction.StorageRole]
         return new Direction({ path, element, children })
     }
     public static get StoragePost()
     {
         const path = Path.StoragePost
-        const element = <Fragment/>
-        const insertable = <Fragment/>
-        const editable = <Fragment/>
+        const element = <UnderConstructionPage/>
+        const insertable = <UnderConstructionPage/>
+        const editable = <UnderConstructionPage/>
         return new Direction({ path, element, insertable, editable })
     }
     public static get StorageArt()
     {
         const path = Path.StorageArt
-        const element = <Fragment/>
-        const insertable = <Fragment/>
-        const editable = <Fragment/>
+        const element = <UnderConstructionPage/>
+        const insertable = <UnderConstructionPage/>
+        const editable = <UnderConstructionPage/>
         return new Direction({ path, element, insertable, editable })
     }
     public static get StorageMusic()
     {
         const path = Path.StorageMusic
-        const element = <Fragment/>
-        const insertable = <Fragment/>
-        const editable = <Fragment/>
+        const element = <UnderConstructionPage/>
+        const insertable = <UnderConstructionPage/>
+        const editable = <UnderConstructionPage/>
         return new Direction({ path, element, insertable, editable })
     }
     public static get StorageApplication()
     {
         const path = Path.StorageApplication
-        const element = <Fragment/>
-        const insertable = <Fragment/>
-        const editable = <Fragment/>
+        const element = <UnderConstructionPage/>
+        const insertable = <UnderConstructionPage/>
+        const editable = <UnderConstructionPage/>
+        return new Direction({ path, element, insertable, editable })
+    }
+    public static get StorageUser()
+    {
+        const path = Path.StorageUser
+        const element = <UnderConstructionPage/>
+        const insertable = <UnderConstructionPage/>
+        const editable = <UnderConstructionPage/>
+        return new Direction({ path, element, insertable, editable })
+    }
+    public static get StorageRole()
+    {
+        const path = Path.StorageRole
+        const element = <UnderConstructionPage/>
+        const insertable = <UnderConstructionPage/>
+        const editable = <UnderConstructionPage/>
         return new Direction({ path, element, insertable, editable })
     }
 
@@ -161,13 +176,6 @@ class Direction
         const path = Path.Setting
         const element = <SettingPage/>
         return new Direction({ path, element })
-    }
-
-    public static get Upload()
-    {
-        const path = Path.Upload
-        const editable = <UploadEditor/>
-        return new Direction({ path, editable })
     }
 
     // public static get Account()
@@ -189,7 +197,7 @@ class Direction
 
     public static VISIBLE: Direction[] = [Direction.DashBoard, Direction.Storage, Direction.System, Direction.Setting]
     public static FULL_ACCESS: Direction[] = [Direction.DashBoard, Direction.Storage, Direction.System, Direction.Setting]
-    public static HIDDEN: Direction[] = [Direction.Upload]
+    public static HIDDEN: Direction[] = []
 
     private static ALL = (requireAccess = false) => [...(requireAccess ? Direction.VISIBLE : Direction.FULL_ACCESS), ...Direction.HIDDEN]
 

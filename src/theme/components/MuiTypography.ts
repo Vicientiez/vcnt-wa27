@@ -1,5 +1,13 @@
 import {type Components, type Theme} from "@mui/material";
 
+type PaletteColor = 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info' | undefined
+
+const getColor = (color: string) =>
+{
+    const getPaletteColor = (c?: string): PaletteColor => ['primary', 'secondary', 'success', 'warning', 'error', 'info'].includes(c || 'primary') ? c as PaletteColor : undefined
+    return  getPaletteColor(color)
+}
+
 const MuiTypography: Components<Theme>['MuiTypography'] =
 {
     styleOverrides:
@@ -11,34 +19,34 @@ const MuiTypography: Components<Theme>['MuiTypography'] =
             fontFamily: 'Montserrat',
         }),
 
-        h1: ({ theme }) =>
+        h1: ({ theme, ownerState }) =>
         ({
-            color: theme.palette.primary.main,
-            fontWeight: 800,
+            color: theme.palette[getColor(ownerState.color as string) || 'primary'].main,
+            fontWeight: 800
         }),
-        h2: ({ theme }) =>
+        h2: ({ theme, ownerState }) =>
         ({
-            color: theme.palette.primary.main,
-            fontWeight: 800,
+            color: theme.palette[getColor(ownerState.color as string) || 'primary'].main,
+            fontWeight: 800
         }),
-        h3: ({ theme }) =>
+        h3: ({ theme, ownerState }) =>
         ({
-            color: theme.palette.primary.main,
-            fontWeight: 800,
+            color: theme.palette[getColor(ownerState.color as string) || 'primary'].main,
+            fontWeight: 800
         }),
-        h4: ({ theme }) =>
+        h4: ({ theme, ownerState }) =>
         ({
-            color: theme.palette.primary.main,
+            color: theme.palette[getColor(ownerState.color as string) || 'primary'].main,
             fontWeight: 700
         }),
-        h5: ({ theme }) =>
+        h5: ({ theme, ownerState }) =>
         ({
-            color: theme.palette.primary.main,
+            color: theme.palette[getColor(ownerState.color as string) || 'primary'].main,
             fontWeight: 700
         }),
-        h6: ({ theme }) =>
+        h6: ({ theme, ownerState }) =>
         ({
-            color: theme.palette.primary.main,
+            color: theme.palette[getColor(ownerState.color as string) || 'primary'].main,
             fontWeight: 700
         }),
     }

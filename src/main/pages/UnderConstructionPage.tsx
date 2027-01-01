@@ -1,10 +1,20 @@
-import {Typography} from "@mui/material";
+import {DotLottieReact} from '@lottiefiles/dotlottie-react'
+import {Stack, Typography, useTheme} from "@mui/material"
 
 const UnderConstructionPage = () =>
 {
-    return <Typography>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi asperiores eligendi rerum. Alias aut autem dolor eligendi ipsam ipsum minus odit omnis quaerat rem repellendus sit, vel voluptatum. Autem, harum quos. Adipisci aliquam animi asperiores consequatur corporis doloribus, ducimus fuga illo natus neque nesciunt obcaecati odio officia qui repellat ut.
-        </Typography>
+    const theme = useTheme()
+    return <Stack spacing={ -15 } sx={{ alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
+        <DotLottieReact src={ `/lotties/construction-${ theme.palette.mode }.lottie` } autoplay loop style={{ height: 500, width: 500 }} />
+
+        <Stack spacing={ 3 } sx={{ alignItems: 'center' }}>
+            <Stack spacing={ 1 } sx={{ alignItems: 'center' }}>
+                <Typography variant='h3' sx={{ color: theme.palette.text.primary }}>TÍNH NĂNG</Typography>
+                <Typography variant='h6' sx={{ color: theme.palette.text.primary }}>Đang được hoàn thiện</Typography>
+                <Typography >Vui lòng chờ đợi ở bản cập nhật tiếp theo</Typography>
+            </Stack>
+        </Stack>
+    </Stack>
 }
 
 export default UnderConstructionPage

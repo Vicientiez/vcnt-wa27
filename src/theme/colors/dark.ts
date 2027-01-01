@@ -3,7 +3,7 @@ import type {PaletteCustom} from "../main/type.ts";
 
 const color =
 {
-    primary     : '#9239f1',
+    primary     : '#9239F1',
     secondary     : '#bd34d2',
     success     : '#1BB761',
     warning     : '#EF9713',
@@ -59,7 +59,7 @@ const palette: PaletteCustom =
     background:
     {
         default: '#1F1F1F',
-        paper: '#2D2B2F'
+        paper: '#403842'
     },
     text:
     {

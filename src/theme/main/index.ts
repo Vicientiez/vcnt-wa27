@@ -12,6 +12,8 @@ import MuiTypography from "../components/MuiTypography.ts";
 import MuiAvatar from "../components/MuiAvatar.ts";
 import MuiPaper from "../components/MuiPaper.ts";
 import MuiLinearProgress from "../components/MuiLinearProgress.ts";
+import MuiCard from "../components/MuiCard.ts";
+import MuiCardHeader from "../components/MuiCardHeader.ts";
 
 const palette: PaletteType =  { light, dark }
 
@@ -38,7 +40,9 @@ const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
         MuiTypography,
         MuiAvatar,
         MuiPaper,
-        MuiLinearProgress
+        MuiLinearProgress,
+        MuiCard,
+        MuiCardHeader
         // MuiToolbar
         // MuiSwitch:
         // {

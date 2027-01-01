@@ -46,16 +46,21 @@ const MuiButton: Components<Theme>['MuiButton'] =
                 boxShadow:   shadow(theme, 3, true),
             },
         }),
-        // contained: ({ ownerState, theme }) =>
-        //     ({
-        //         color: theme.palette.grey[50],
-        //         border: `1px solid transparent`,
-        //         backgroundColor: alpha(theme.palette[ownerState.color]?.main, 0.5),
-        //         '&:hover':
-        //             {
-        //                 backgroundColor: alpha(theme.palette[ownerState.color]?.main, 0.8),
-        //             },
-        //     }),
+        contained: ({ theme, ownerState }) =>
+        ({
+            boxShadow: shadow(theme, 5),
+            background: 'transparent',
+            color: theme.palette[(ownerState.color ? ownerState.color : 'primary') as 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info'].main,
+
+            '&:hover':
+            {
+                boxShadow: shadow(theme, 3),
+            },
+            '&:active':
+            {
+                boxShadow: shadow(theme, 1),
+            },
+        }),
         // outlined: ({ ownerState, theme }) =>
         //     ({
         //         borderColor: alpha(theme.palette.grey[50], 0.1),

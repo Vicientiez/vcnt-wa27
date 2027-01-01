@@ -106,7 +106,7 @@ const StackedProgress = ({ data = [], total = 0, disableTooltip = false }: Stack
     </Stack>
 
     return <Stack sx={{ width: "100%" }} spacing={ 2 }>
-        <Container direction='row' spacing={ 0.5 }>
+        <Container direction='row' spacing={ 0.3 }>
             { renderItem() }
         </Container>
         { displayHelper() }
