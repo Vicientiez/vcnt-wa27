@@ -1,38 +1,39 @@
 import {Box, Divider, Stack, styled, Tooltip, Typography} from "@mui/material"
-import {shadow} from "../../theme/main";
 import {darken, lighten} from "@mui/material/styles";
-import WhiteSpace from "../../theme/elements/Span/WhiteSpace.ts";
+import {shadow} from "../../main";
+import WhiteSpace from "../Span/WhiteSpace.ts";
 
-interface StackedProgressItem
-{
-    label: string
-    value: number
-    color: string
-}
-interface StackedProgressProps
-{
-    data?: StackedProgressItem[]
-    total?: number
-    disableTooltip?: boolean
-}
 interface DotProps
 {
     color: string
 }
+interface StackedProgressItem extends DotProps
+{
+    label: string
+    value: number
+}
+interface HelperProps
+{
+    children: StackedProgressItem
+}
+interface StackProps
+{
+    disableTooltip?: boolean
+    total?: number
+}
+interface ItemProps extends HelperProps, StackProps {}
+interface StackedProgressProps extends StackProps
+{
+    data?: StackedProgressItem[]
+    disableHelper?: boolean
+}
+
 interface BarProps extends DotProps
 {
     percent: number
 }
 
-interface HelperProps
-{
-    children: StackedProgressItem
-}
-interface ItemProps extends HelperProps
-{
-    disableTooltip?: boolean
-    total: number
-}
+
 const Bar = styled(Box, { shouldForwardProp: prop => prop !== 'percent' && prop !== 'color' })<BarProps>(({ theme, percent, color }) =>
 ({
     width: `${ percent }%`,
@@ -64,7 +65,7 @@ const Container = styled(Stack)(({ theme }) =>
     boxShadow: shadow(theme, 3, true),
 }))
 
-const Item = ({ total, disableTooltip, children }: ItemProps) =>
+const Item = ({ total = 0, disableTooltip = false, children }: ItemProps) =>
 {
     const percent = total > 0 ? (children.value / total) * 100 : 0
 
@@ -88,12 +89,12 @@ const Helper = ({ children }: HelperProps) =>
     </Stack>
 }
 
-const StackedProgress = ({ data = [], total = 0, disableTooltip = false }: StackedProgressProps) =>
+const StackedProgress = ({ data = [], total = 0, disableTooltip = false, disableHelper = false }: StackedProgressProps) =>
 {
     const renderItem = () => data.map((item, index) => <Item total={ total } key={ index } disableTooltip={ disableTooltip }>{ item }</Item>)
     const renderHelper = () => data.map((item, index) => <Helper key={ index }>{ item }</Helper>)
 
-    const displayHelper = () => !disableTooltip &&
+    const displayHelper = () => !disableHelper &&
     <Stack spacing={ 1 }>
         { renderHelper() }
         <Divider />

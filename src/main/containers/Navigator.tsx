@@ -3,7 +3,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import {useContainer, useDirection} from "../providers/main";
 import Direction from "../../config/directions/Direction.tsx";
 import {Link} from 'react-router-dom'
-import Container from '../../theme/elements/ListItem/Navigator.ts'
+import Container from '../../theme/components/ListItem/Navigator.ts'
 
 interface NavigatorProps
 {

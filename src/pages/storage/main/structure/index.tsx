@@ -1,7 +1,7 @@
 import {Fragment} from "react";
 import {Grid} from "@mui/material";
-import Direction from "../../../config/directions/Direction.tsx";
 import Item from "./Item.tsx";
+import Direction from "../../../../config/directions/Direction.tsx";
 
 const Storage = () =>
 {

@@ -1,4 +1,4 @@
-import {Stack, styled, type Theme, Toolbar, useTheme} from "@mui/material";
+import {Stack, styled, type Theme} from "@mui/material";
 import type {ProviderProps} from "../providers/main/context.ts";
 import MenuControl from "./MenuControl.tsx";
 import {useContainer} from "../providers/main";
@@ -24,10 +24,9 @@ const openedMixin = (theme: Theme) =>
     },
     [theme.breakpoints.down('sm')]:
     {
-        transform: 'translateX(-50%)',
+        transform: 'translateX(0)',
         width: `calc(200% - ${ theme.spacing(4) })`,
-        padding: theme.spacing(0, 4, 0, 0),
-
+        padding: theme.spacing(0, 0, 0, 4),
     },
 })
 const closedMixin = (theme: Theme) =>
@@ -46,10 +45,9 @@ const closedMixin = (theme: Theme) =>
     },
     [theme.breakpoints.down('sm')]:
     {
-        transform: `translateX(0)`,
-        width: `calc(200% - ${ theme.spacing(6) })`,
-        padding: theme.spacing(0, 4, 0, 0),
-
+        transform: 'translateX(-50%)',
+        width: `calc(200% - ${ theme.spacing(4) })`,
+        padding: theme.spacing(0, 0, 0, 4),
     },
 })
 const Main = styled('main')(({ theme }) =>
@@ -67,7 +65,7 @@ const Main = styled('main')(({ theme }) =>
     [theme.breakpoints.down( 'sm')]:
     {
         width: `100vw`,
-        margin: theme.spacing(0, 1, 0, 0),
+        margin: theme.spacing(0, 0, 0, 2),
     },
 }))
 
@@ -79,27 +77,42 @@ const Container = styled(Stack)(() =>
 const Slider = styled(Stack, { shouldForwardProp: prop => prop !== 'open' })<BodyProps>(({ theme, open }) =>
 ({
     overflow: 'hidden',
-    height: `calc(100% - ${ theme.spacing(2) })`,
-    margin: theme.spacing(2, 0, 0, 0),
+    height: `100%`,
+    margin: theme.spacing(0, 0, 0, 0),
 
     ...(open ? openedMixin(theme) : closedMixin(theme)),
+}))
+const Holder = styled(Stack)(({ theme }) =>
+({
+    flexGrow: 1,
+    height: '100%',
+    width: `calc(100% - ${ theme.spacing(4) })`,
+
+    overflow: 'auto',
+    [theme.breakpoints.down( 'sm')]:
+    {
+        padding: theme.spacing(11, 2, 2,2)
+    },
+    [theme.breakpoints.up( 'sm')]:
+    {
+        padding: theme.spacing(12, 2, 2,2)
+    },
 }))
 
 const Body = ({ children }: ProviderProps) =>
 {
     const { menuControlOpen } = useContainer()
-    const theme = useTheme()
 
     return <Container>
-        <Slider open={ menuControlOpen }  direction={{ xs: 'row-reverse', sm: 'row' }}>
+        <Slider open={ menuControlOpen }  direction='row'>
             <MenuControl/>
             <Main>
                 <Stack sx={{ height: '100%', width: '100%', overflow: 'hidden' }} >
-                    <Toolbar/>
+                    {/*<Toolbar/>*/}
                     {/*<Controller/>*/}
-                    <Stack sx={{ flexGrow: 1, height: '100%', width: `calc(100% - ${ theme.spacing(4) })`, overflow: 'auto', padding: theme.spacing(2) }}>
+                    <Holder>
                         { children }
-                    </Stack>
+                    </Holder>
                 </Stack>
             </Main>
         </Slider>

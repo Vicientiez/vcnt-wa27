@@ -67,6 +67,14 @@
       "log": [
         "Thêm trang UnderConstruction"
       ]
+    },
+    {
+      "path": "27.1.2",
+      "log": [
+        "Thêm cập nhật Pagination",
+        "Thêm cập nhật Chip",
+        "Thêm trang Storage User (UI/UX)"
+      ]
     }
   ]
 }

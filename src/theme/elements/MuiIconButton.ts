@@ -40,19 +40,29 @@ const MuiIconButton: Components<Theme>['MuiIconButton'] =
                     }: {})
                 },
                 '&:active':
+                {
+                    boxShadow:   shadow(theme, 1),
+                    ...(theme.palette.mode === 'dark' ?
                     {
-                        boxShadow:   shadow(theme, 1),
-                        ...(theme.palette.mode === 'dark' ?
+                        [`& .${ svgIconClasses.root }`]:
                         {
-                            [`& .${ svgIconClasses.root }`]:
-                            {
-                                filter: `drop-shadow(0 0 5px ${paletteColor ? theme.palette[paletteColor].main : theme.palette.text.primary })`,
-                                color: lighten(paletteColor ? theme.palette[paletteColor].main : theme.palette.text.primary, 0.5)
-                            }
-                        }: {})
-                    },
+                            filter: `drop-shadow(0 0 5px ${paletteColor ? theme.palette[paletteColor].main : theme.palette.text.primary })`,
+                            color: lighten(paletteColor ? theme.palette[paletteColor].main : theme.palette.text.primary, 0.5)
+                        }
+                    }: {})
+                },
             }
-        }
+        },
+        sizeSmall:
+        {
+            width: 24,
+            height: 24,
+
+            '& svg':
+            {
+                fontSize: 20
+            }
+        },
     }
 }
 

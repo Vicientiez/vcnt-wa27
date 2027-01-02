@@ -1,6 +1,6 @@
 import {Avatar, IconButton, List, ListItemAvatar, ListItemText, Tooltip, useTheme} from "@mui/material";
 import {Public} from "@mui/icons-material";
-import Navigator from '../../theme/elements/ListItem/Navigator.ts'
+import Navigator from '../../theme/components/ListItem/Navigator.ts'
 
 interface ProfileControlProps
 {

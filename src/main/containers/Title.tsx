@@ -6,16 +6,14 @@ import MuiChip from "@mui/material/Chip";
 import {useEffect, useMemo} from "react";
 import {useContainer, useDirection} from "../providers/main";
 import Path from "../../config/directions/Path.ts";
-import NoWrap from "../../theme/elements/Typography/NoWrap.ts";
+import NoWrap from "../../theme/components/Typography/NoWrap.ts";
 import {ChevronRight} from "@mui/icons-material";
+import Direction from "../../config/directions/Direction.tsx";
 
-const Container = styled(Stack)(({ theme }) =>
+const Container = styled(Stack)(() =>
 ({
     alignItems: 'center',
-    [theme.breakpoints.down('sm')]:
-    {
-        flexGrow: 1,
-    }
+    flexGrow: 1
 }))
 
 const Breadcrumbs = styled(MuiBreadcrumbs)(({ theme }) =>
@@ -26,7 +24,7 @@ const Chip = styled(MuiChip)(({ theme }) =>
 ({
     color: theme.palette.action.active,
     cursor: 'pointer',
-    [theme.breakpoints.down('md')]:
+    [theme.breakpoints.down('sm')]:
     {
         display: 'none'
     }
@@ -42,7 +40,7 @@ const Title = () =>
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const directions = useMemo(() => find().toPath(), [location.pathname, isNotFound, pageTitle])
 
-    const sm = useMediaQuery(theme.breakpoints.down('md'))
+    const sm = useMediaQuery(theme.breakpoints.down('sm'))
 
     const isOnlyOne = directions.length < 2 || isNotFound
 
@@ -50,6 +48,12 @@ const Title = () =>
     {
         if (typeof value === 'string') return value === 'new' ? 'Thêm mới' : value
         else return value?.name
+    }
+    const getIcon = (value: Path | string) =>
+    {
+        const last = getLast({ keepString: false })
+        if (typeof value === 'string') return value === 'new' && last instanceof Direction ? <last.path.AddIcon/> : undefined
+        else return <value.Icon/>
     }
     const getURL = () =>
     {
@@ -74,7 +78,7 @@ const Title = () =>
             const check = value instanceof Path && !(value.url === (last instanceof Path ? last.url : last) && special)
 
             // @ts-expect-error MUI 9 polymorphic component typing
-            return <Chip key={ index } disabled={ !check } label={ getLabel(convertPageTitle(value)) } component={ Link } to={ check ? value.url : null }/>
+            return <Chip key={ index } disabled={ !check } label={ getLabel(convertPageTitle(value)) } icon={ getIcon(value) } component={ Link } to={ check ? value.url : null }/>
         })
     }
 

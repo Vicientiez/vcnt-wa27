@@ -2,18 +2,21 @@ import {createTheme, type PaletteMode} from '@mui/material/styles';
 import dark, {shadow as darkShadow} from '../colors/dark.ts'
 import light, {shadow as lightShadow} from '../colors/light.ts'
 import type {PaletteType} from "./type.ts";
-import MuiButton from "../components/MuiButton.ts";
-import MuiAppBar from "../components/MuiAppBar.ts";
-import MuiListItem from "../components/MuiListItem.ts";
-import MuiListItemButton from "../components/MuiListItemButton.ts";
+import MuiButton from "../elements/MuiButton.ts";
+import MuiAppBar from "../elements/MuiAppBar.ts";
+import MuiListItem from "../elements/MuiListItem.ts";
+import MuiListItemButton from "../elements/MuiListItemButton.ts";
 import type {Theme} from "@mui/material";
-import MuiIconButton from "../components/MuiIconButton.ts";
-import MuiTypography from "../components/MuiTypography.ts";
-import MuiAvatar from "../components/MuiAvatar.ts";
-import MuiPaper from "../components/MuiPaper.ts";
-import MuiLinearProgress from "../components/MuiLinearProgress.ts";
-import MuiCard from "../components/MuiCard.ts";
-import MuiCardHeader from "../components/MuiCardHeader.ts";
+import MuiIconButton from "../elements/MuiIconButton.ts";
+import MuiTypography from "../elements/MuiTypography.ts";
+import MuiAvatar from "../elements/MuiAvatar.ts";
+import MuiPaper from "../elements/MuiPaper.ts";
+import MuiLinearProgress from "../elements/MuiLinearProgress.ts";
+import MuiCard from "../elements/MuiCard.ts";
+import MuiCardHeader from "../elements/MuiCardHeader.ts";
+import MuiChip from "../elements/MuiChip.ts";
+import MuiPagination from "../elements/MuiPagination.ts"
+import MuiPaginationItem from "../elements/MuiPaginationItem.ts";
 
 const palette: PaletteType =  { light, dark }
 
@@ -26,6 +29,20 @@ const base = (mode: PaletteMode = 'dark') => createTheme({
     palette :
     {
         ...(palette[mode] || { }),
+    },
+    typography:
+    {
+        fontFamily: '"Montserrat", sans-serif',
+    },
+    components:
+    {
+        MuiCssBaseline:
+        {
+            styleOverrides: theme =>
+            ({
+                body: { color: theme.palette.text.primary }
+            })
+        }
     }
 })
 const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
@@ -42,7 +59,10 @@ const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
         MuiPaper,
         MuiLinearProgress,
         MuiCard,
-        MuiCardHeader
+        MuiCardHeader,
+        MuiChip,
+        MuiPagination,
+        MuiPaginationItem
         // MuiToolbar
         // MuiSwitch:
         // {

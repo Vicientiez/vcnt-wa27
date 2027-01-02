@@ -5,6 +5,7 @@ import {useContainer} from "../providers/main";
 import NavigatorsControl from "./NavigatorsControl.tsx";
 import {shadow} from "../../theme/main";
 import ProfileControl from "./ProfileControl.tsx";
+import { drawerClasses } from "@mui/material/Drawer";
 
 const width = 300
 const minWidth = 55
@@ -51,15 +52,14 @@ const PermanentDrawer = styled(MuiDrawer, { shouldForwardProp: prop => prop !== 
     width: `calc(${ width }px + ${ theme.spacing(4) })`,
 
     ...(open ? openedMixin(theme) : closedMixin(theme)),
-    '& .MuiDrawer-paper':
+    [`& .${ drawerClasses.paper }`]:
     {
-        // width: `calc(${ width }px + ${ theme.spacing(4) })`,
         ...(open ? openedMixin(theme) : closedMixin(theme)),
         background: 'transparent',
         backgroundImage: 'none',
         boxShadow: 'none',
-        padding: theme.spacing(2),
-        height: `calc(100% - ${ theme.spacing(4) })`,
+        padding: theme.spacing(4, 2, 2, 2),
+        height: `calc(100% - ${ theme.spacing(6) })`,
         border: 'none',
     }
 }))
@@ -91,8 +91,6 @@ const MenuControl = () =>
     const { menuControlOpen, setMenuControlOpen } = useContainer()
 
     const theme = useTheme()
-    const xs = useMediaQuery(theme.breakpoints.down('sm'))
-
     const lg = useMediaQuery(theme.breakpoints.up('lg'))
 
     const onClickAway = (event: MouseEvent | TouchEvent) =>
@@ -100,7 +98,7 @@ const MenuControl = () =>
         if ((event.target as HTMLElement).id !== 'menu-button-header') setMenuControlOpen(false)
     }
 
-    return <PermanentDrawer open={ menuControlOpen } variant={ 'permanent' } anchor={ xs ? 'right' : 'left' } onMouseEnter={  () => setMenuControlOpen(old => lg ? true : old)  } onMouseLeave={ () => setMenuControlOpen(old => lg ? false : old) }>
+    return <PermanentDrawer open={ menuControlOpen } variant='permanent' anchor='left' onMouseEnter={  () => setMenuControlOpen(old => lg ? true : old)  } onMouseLeave={ () => setMenuControlOpen(old => lg ? false : old) }>
         <ClickAwayListener onClickAway={ onClickAway } mouseEvent="onClick">
             <Stack sx={{ height: '100%', padding: 0 }} >
                 <Toolbar />

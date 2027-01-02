@@ -16,7 +16,6 @@ const MuiTypography: Components<Theme>['MuiTypography'] =
         ({
             color: theme.palette.text.primary,
             textDecoration: 'none',
-            fontFamily: 'Montserrat',
         }),
 
         h1: ({ theme, ownerState }) =>

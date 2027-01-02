@@ -1,7 +1,7 @@
 import {Avatar, Card, CardActionArea, CardContent, CardHeader, Grid} from "@mui/material";
-import type Direction from "../../../config/directions/Direction.tsx";
-import StackedProgress from "../../../components/resources/StackedProgress.tsx";
 import {Link} from "react-router-dom";
+import type Direction from "../../../../config/directions/Direction.tsx";
+import StackedProgress from "../../../../theme/components/Progress/StackedProgress.tsx";
 
 interface ItemProps
 {
@@ -20,7 +20,7 @@ const Item = ({ children }: ItemProps) =>
     return <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
         <Card>
             <CardActionArea component={ Link } to={ children.path.url }>
-                <CardHeader avatar={ <Avatar><children.path.Icon/></Avatar> } title={ children.path.name } subheader={' 20GB/100GB '}/>
+                <CardHeader avatar={ <Avatar><children.path.Icon/></Avatar> } title={ children.path.name } subheader={'20GB/100GB'}/>
                 <CardContent>
                     <StackedProgress total={ 10000 } data={ data }/>
                 </CardContent>

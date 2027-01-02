@@ -2,12 +2,17 @@ import {
     DeveloperBoard as DashBoardIcon,
     Dns as StorageIcon,
     Feed as StoragePostIcon,
+    PostAdd as StoragePostAddIcon,
     Image as StorageArtIcon,
+    AddPhotoAlternateOutlined as StorageArtAddIcon,
     InsertChart as StorageMusicIcon,
+    Addchart as StorageMusicAddIcon,
     DashboardRounded as StorageApplicationIcon,
+    DashboardCustomizeRounded as StorageApplicationAddIcon,
     PeopleAlt as StorageUserIcon,
+    GroupAdd as StorageUserAddIcon,
     TheaterComedy as StorageRoleIcon,
-
+    ControlPointDuplicateTwoTone as StorageRoleAddIcon,
     LocalHospital,
     LocalHospitalTwoTone,
     QuestionMark,
@@ -78,7 +83,7 @@ class Path
     {
         const name = 'Bài đăng'
         const url = `${ Path.Storage.url }/post`
-        const icon = { default: StoragePostIcon, add: LocalHospital }
+        const icon = { default: StoragePostIcon, add: StoragePostAddIcon }
         const color = '#70E5FF'
         return new Path({ name, url, icon, color })
     }
@@ -86,7 +91,7 @@ class Path
     {
         const name = 'Tác phẩm'
         const url = `${ Path.Storage.url }/art`
-        const icon = { default: StorageArtIcon, add: LocalHospital }
+        const icon = { default: StorageArtIcon, add: StorageArtAddIcon }
         const color = '#70FFF1'
         return new Path({ name, url, icon, color })
     }
@@ -94,7 +99,7 @@ class Path
     {
         const name = 'Âm nhạc'
         const url = `${ Path.Storage.url }/music`
-        const icon = { default: StorageMusicIcon, add: LocalHospital }
+        const icon = { default: StorageMusicIcon, add: StorageMusicAddIcon }
         const color = '#70FF9C'
         return new Path({ name, url, icon, color })
     }
@@ -102,7 +107,7 @@ class Path
     {
         const name = 'Ứng dụng'
         const url = `${ Path.Storage.url }/application`
-        const icon = { default: StorageApplicationIcon, add: LocalHospital }
+        const icon = { default: StorageApplicationIcon, add: StorageApplicationAddIcon }
         const color = '#CEFF70'
         return new Path({ name, url, icon, color })
     }
@@ -110,7 +115,7 @@ class Path
     {
         const name = 'Tài khoản'
         const url = `${ Path.Storage.url }/user`
-        const icon = { default: StorageUserIcon, add: LocalHospital }
+        const icon = { default: StorageUserIcon, add: StorageUserAddIcon }
         const color = '#CEFF70'
         return new Path({ name, url, icon, color })
     }
@@ -118,7 +123,7 @@ class Path
     {
         const name = 'Vai trò'
         const url = `${ Path.Storage.url }/role`
-        const icon = { default: StorageRoleIcon, add: LocalHospital }
+        const icon = { default: StorageRoleIcon, add: StorageRoleAddIcon }
         const color = '#CEFF70'
         return new Path({ name, url, icon, color })
     }
