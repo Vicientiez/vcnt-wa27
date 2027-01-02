@@ -17,11 +17,12 @@ import MuiCardHeader from "../elements/MuiCardHeader.ts";
 import MuiChip from "../elements/MuiChip.ts";
 import MuiPagination from "../elements/MuiPagination.ts"
 import MuiPaginationItem from "../elements/MuiPaginationItem.ts";
+import MuiTableHead from "../elements/MuiTableHead.ts";
 
 const palette: PaletteType =  { light, dark }
 
 export const shadow = (theme: Theme, radius: number, inset: boolean = false) =>
-theme.palette.mode === 'dark'
+    theme.palette.mode === 'dark'
     ? `${ radius }px ${ radius }px 10px ${ darkShadow.shadow }${ inset ? '00' : '' }, -${ radius }px -${ radius }px 10px ${ darkShadow.highlight }${ inset ? '00' : '' }, ${ radius }px ${ radius }px 10px ${ darkShadow.shadow }${ inset ? '' : '00' } inset, -${ radius }px -${ radius }px 10px ${ darkShadow.highlight }${ inset ? '' : '00' } inset`
     : `${ radius }px ${ radius }px 10px ${ lightShadow.shadow }${ inset ? '00' : '' }, -${ radius }px -${ radius }px 10px ${ lightShadow.highlight }${ inset ? '00' : '' }, ${ radius }px ${ radius }px 10px ${ lightShadow.shadow }${ inset ? '' : '00' } inset, -${ radius }px -${ radius }px 10px ${ lightShadow.highlight }${ inset ? '' : '00' } inset`
 
@@ -62,7 +63,8 @@ const style = (mode: PaletteMode = 'light') => createTheme(base(mode),
         MuiCardHeader,
         MuiChip,
         MuiPagination,
-        MuiPaginationItem
+        MuiPaginationItem,
+        MuiTableHead
         // MuiToolbar
         // MuiSwitch:
         // {

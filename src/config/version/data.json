@@ -75,6 +75,13 @@
         "Thêm cập nhật Chip",
         "Thêm trang Storage User (UI/UX)"
       ]
+    },
+    {
+      "path": "27.1.2.1",
+      "log": [
+        "Update 1 trước khi hỏi ChatGPT",
+        "Lỗi Header không co vào theo screen"
+      ]
     }
   ]
 }
